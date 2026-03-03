@@ -71,22 +71,19 @@ const CurrentProjectPage = () => {
                     viewport={{ once: true }}
                     className="bg-white/70 backdrop-blur-lg rounded-xl p-8 shadow-xl border border-gray-200"
                 >
-                    <div className="flex flex-col items-center space-y-4 mb-6">
-                        <h1 className="text-4xl md:text-5xl font-serif text-gray-900 mb-2 text-center">
-                            Current Project
+                    <div className="flex flex-col items-center space-y-4 mb-10">
+                        <h1 className="text-5xl md:text-6xl font-serif text-navy mb-2 text-center tracking-tight">
+                            Current Projects
                         </h1>
+                        <div className="w-20 h-1 bg-gold mb-4"></div>
                         <Clock />
-                        <button
-                            onClick={() => window.location.href = '/contact'}
-                            className="px-6 py-2 bg-gold-500 text-white font-semibold rounded hover:bg-gold-600 transition-colors"
-                        >
-                            Request a Teaser
-                        </button>
                     </div>
-                    <p className="text-center text-gray-600 mb-8">
-                        Below is a curated list of target companies for acquisition. Click a card for details or request a teaser.
+
+                    <p className="text-center text-gray-600 mb-12 max-w-2xl mx-auto text-lg leading-relaxed">
+                        A curated selection of target companies for acquisition and strategic partnerships. For detailed information, please request a teaser via the form below.
                     </p>
-                    <div className="grid md:grid-cols-2 gap-6">
+
+                    <div className="grid md:grid-cols-2 gap-8 mb-20">
                         {companies.map((c, idx) => (
                             <motion.div
                                 key={c.code}
@@ -94,57 +91,90 @@ const CurrentProjectPage = () => {
                                 whileInView={{ opacity: 1, y: 0 }}
                                 viewport={{ once: true, margin: '-50px' }}
                                 transition={{ delay: idx * 0.05 }}
-                                className="bg-white/70 backdrop-blur-lg rounded-xl p-4 border border-gray-200 hover:border-gold-500 hover:shadow-2xl transform hover:scale-105 transition-all"
+                                className="group bg-white rounded-xl p-6 border border-gray-100 shadow-sm hover:shadow-xl hover:border-gold/30 transition-all duration-300"
                             >
-                                <h3 className="text-lg font-semibold text-gray-800 mb-1">
-                                    {c.code} – {c.name}
-                                </h3>
-                                {c.revenue && (
-                                    <p className="text-sm text-gray-600">Revenue: {c.revenue}</p>
-                                )}
-                                {c.acres && (
-                                    <p className="text-sm text-gray-600">Acreage: {c.acres}</p>
-                                )}
-                                <div className="mt-4">
-                                    <p className="text-xs font-medium uppercase">
-                                        Status: <span className={`text-${c.status === 'Active' ? 'green' : c.status === 'Closed' ? 'red' : 'orange'}-600`}>{c.status}</span>
-                                    </p>
+                                <div className="flex justify-between items-start mb-3">
+                                    <h3 className="text-xl font-bold text-navy group-hover:text-gold transition-colors">
+                                        {c.code}
+                                    </h3>
+                                    <span className={`px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider ${c.status === 'Active' ? 'bg-green-100 text-green-700' :
+                                            c.status === 'Closed' ? 'bg-red-100 text-red-700' :
+                                                'bg-amber-100 text-amber-700'
+                                        }`}>
+                                        {c.status}
+                                    </span>
+                                </div>
+                                <h4 className="text-gray-800 font-medium mb-4 line-clamp-2 leading-snug">
+                                    {c.name}
+                                </h4>
+                                <div className="space-y-2 border-t border-gray-50 pt-4">
+                                    {c.revenue && (
+                                        <div className="flex justify-between text-sm">
+                                            <span className="text-gray-500">Revenue</span>
+                                            <span className="text-navy font-semibold">{c.revenue}</span>
+                                        </div>
+                                    )}
+                                    {c.acres && (
+                                        <div className="flex justify-between text-sm">
+                                            <span className="text-gray-500">Acreage</span>
+                                            <span className="text-navy font-semibold">{c.acres}</span>
+                                        </div>
+                                    )}
                                 </div>
                             </motion.div>
                         ))}
                     </div>
-                    <div className="mt-12 text-center">
-                        <h2 className="text-2xl font-serif text-gray-900 mb-4">Request a Teaser</h2>
-                        {submitted ? (
-                            <p className="text-green-600 font-medium">Thank you! Your request has been received.</p>
-                        ) : (
-                            <form onSubmit={handleSubmit} className="flex flex-col items-center space-y-4">
-                                <input
-                                    type="email"
-                                    placeholder="Your email address"
-                                    value={email}
-                                    onChange={(e) => setEmail(e.target.value)}
-                                    required
-                                    className="w-full md:w-80 px-4 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-gold-400"
-                                />
-                                <button
-                                    type="submit"
-                                    className="px-6 py-2 bg-gold-500 text-white font-semibold rounded hover:bg-gold-600 transition-colors"
+
+                    <motion.div
+                        initial={{ opacity: 0, y: 30 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
+                        className="mt-16 bg-navy text-white rounded-2xl p-8 md:p-12 shadow-2xl relative overflow-hidden"
+                    >
+                        {/* Decorative background element */}
+                        <div className="absolute top-0 right-0 w-64 h-64 bg-gold/10 rounded-full -mr-32 -mt-32 blur-3xl"></div>
+                        <div className="absolute bottom-0 left-0 w-64 h-64 bg-gold/5 rounded-full -ml-32 -mb-32 blur-3xl"></div>
+
+                        <div className="relative z-10 max-w-2xl mx-auto text-center">
+                            <h2 className="text-3xl md:text-4xl font-serif text-gold mb-4">Request a Teaser</h2>
+                            <p className="text-gray-300 mb-8">
+                                Enter your professional email address to receive comprehensive project details and financial highlights.
+                            </p>
+
+                            {submitted ? (
+                                <motion.div
+                                    initial={{ scale: 0.9, opacity: 0 }}
+                                    animate={{ scale: 1, opacity: 1 }}
+                                    className="bg-gold/10 border border-gold/20 p-6 rounded-lg"
                                 >
-                                    Send Request
-                                </button>
-                            </form>
-                        )}
-                    </div>
-                    {/* Final CTA button at the very bottom */}
-                    <div className="mt-10 flex justify-center">
-                        <button
-                            onClick={() => window.location.href = '/contact'}
-                            className="px-10 py-3 bg-gray-900 text-white font-medium text-lg rounded hover:bg-gray-800 shadow-md transition-colors"
-                        >
-                            Request a Teaser
-                        </button>
-                    </div>
+                                    <p className="text-gold font-medium text-lg">Thank you! Your request has been received.</p>
+                                    <p className="text-gray-400 text-sm mt-2">A representative will contact you shortly.</p>
+                                </motion.div>
+                            ) : (
+                                <form onSubmit={handleSubmit} className="flex flex-col md:flex-row items-center gap-4">
+                                    <div className="w-full relative">
+                                        <input
+                                            type="email"
+                                            placeholder="Professional Email"
+                                            value={email}
+                                            onChange={(e) => setEmail(e.target.value)}
+                                            required
+                                            className="w-full bg-white/5 border-b-2 border-white/20 px-4 py-4 focus:outline-none focus:border-gold transition-colors text-white placeholder-white/30"
+                                        />
+                                    </div>
+                                    <button
+                                        type="submit"
+                                        className="w-full md:w-auto px-10 py-4 bg-gold text-navy font-bold rounded-lg hover:bg-gold-light transition-all transform hover:scale-105 active:scale-95 whitespace-nowrap shadow-lg"
+                                    >
+                                        Send Request
+                                    </button>
+                                </form>
+                            )}
+                            <p className="mt-6 text-xs text-gray-400 italic">
+                                *All requests are subject to verification and non-disclosure agreement.
+                            </p>
+                        </div>
+                    </motion.div>
                 </motion.div>
             </div>
         </section>

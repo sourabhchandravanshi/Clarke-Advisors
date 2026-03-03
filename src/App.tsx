@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Link, useLocation } from 'react-router-dom';
 import IndustriesPage from './IndustriesPage';
 import Logo from './components/Logo';
 import ServicesPage from './ServicesPage';
@@ -59,7 +59,6 @@ const Navbar = () => {
         <Link to="/" className="flex items-center">
           <Logo
             variant="white"
-            className="h-10 md:h-12 w-auto"
           />
         </Link>
 
@@ -174,7 +173,7 @@ const Hero = () => {
           </p>
 
           {/* Buttons */}
-          <div className="flex flex-col sm:flex-row items-start space-y-4 sm:space-y-0 sm:space-x-6 mb-14">
+          <div className="flex flex-col sm:flex-row items-start space-y-4 sm:space-y-0 sm:space-x-6 mb-12">
             <motion.a
               whileHover={{ scale: 1.04, boxShadow: '0 25px 60px rgba(197,160,89,0.4)' }}
               whileTap={{ scale: 0.97 }}
@@ -386,6 +385,16 @@ const Services = () => {
               </div>
             </motion.div>
           ))}
+        </div>
+
+        {/* Trust Icons Placement V8 (Bottom of Services) */}
+        <div className="mt-24 pt-16 border-t border-gray-200/60 flex flex-col items-center">
+          <p className="text-charcoal/40 uppercase tracking-[0.2em] text-[10px] font-bold mb-8">Registered & Compliant</p>
+          <img
+            src="/assets/images/trust-icons-hq-removebg-preview.png"
+            alt="Industry Trust Designations - FINRA, SIPC, SEC"
+            className="w-full max-w-[450px] lg:max-w-[500px] h-auto object-contain opacity-80 hover:opacity-100 transition-opacity duration-500 hover:saturate-100 drop-shadow-sm"
+          />
         </div>
       </div>
     </section>
@@ -721,7 +730,7 @@ const Footer = () => {
             <Link to="/" className="flex items-center mb-6">
               <Logo
                 variant="white"
-                className="h-12 md:h-14 w-auto mb-6"
+                className="mb-6"
               />
             </Link>
             <p className="text-white/40 text-sm max-w-xs leading-relaxed mb-8 font-light">
@@ -742,7 +751,7 @@ const Footer = () => {
             </div>
 
             {/* Social */}
-            <div className="flex space-x-3">
+            <div className="flex space-x-3 mb-8">
               <a href="#" className="w-11 h-11 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-gold/10 hover:border-gold/50 hover:text-gold transition-all duration-300 group">
                 <Twitter className="w-4 h-4 text-white/40 group-hover:text-gold transition-colors" />
               </a>
@@ -775,6 +784,7 @@ const Footer = () => {
             <ul className="space-y-3 text-sm text-white/40 mt-4">
               <li><a href="#" className="hover:text-gold hover:translate-x-1 inline-block transition-all duration-200">Home</a></li>
               <li><a href="#" className="hover:text-gold hover:translate-x-1 inline-block transition-all duration-200">News</a></li>
+
               <li><a href="#" className="hover:text-gold hover:translate-x-1 inline-block transition-all duration-200">Contact Us</a></li>
               <li><a href="#" className="hover:text-gold hover:translate-x-1 inline-block transition-all duration-200">Subscribe</a></li>
             </ul>
@@ -793,11 +803,12 @@ const Footer = () => {
               <li><a href="#" className="hover:text-gold hover:translate-x-1 inline-block transition-all duration-200">Business Continuity</a></li>
             </ul>
           </div>
+
         </div>
 
-        {/* Middle Divider with Finalis Links */}
-        <div className="border-t border-white/[0.06] pt-8 pb-8">
-          <div className="flex flex-col md:flex-row justify-between items-center gap-4">
+        {/* Middle Area: Finalis Links */}
+        <div className="border-t border-white/[0.06] pt-8 pb-8 flex flex-col items-center">
+          <div className="flex flex-col md:flex-row justify-between w-full items-center gap-4">
             <p className="text-[10px] text-white/25 uppercase tracking-[0.15em]">
               Copyright © 2026 Clarke Advisors LLC. All Rights Reserved.
             </p>
@@ -977,9 +988,20 @@ function HomePage() {
   );
 }
 
+const ScrollToTop = () => {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
+  return null;
+};
+
 export default function App() {
   return (
     <BrowserRouter>
+      <ScrollToTop />
       <Navbar />
       <Routes>
         <Route path="/" element={<HomePage />} />
